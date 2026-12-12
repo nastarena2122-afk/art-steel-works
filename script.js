@@ -1,4 +1,4 @@
-const translation = {
+const translations = {
     lt: {
         page_title: "ArtSteelWorks — Baldai iš medžio ir metalo konstrukcijos",
         nav_services: "Paslaugos",

@@ -274,6 +274,103 @@ body {
   font-size: 0.95rem;
 }
 
+/* Портфолио */
+.portfolio {
+  padding: 90px 0;
+  background-color: #18181b;
+  border-bottom: 1px solid #27272a;
+}
+
+.portfolio-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.filter-btn {
+  background-color: #141416;
+  color: #a1a1aa;
+  border: 1px solid #27272a;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  color: #ffffff;
+  border-color: #52525b;
+}
+
+.filter-btn.active {
+  background-color: #d97706;
+  color: #ffffff;
+  border-color: #d97706;
+}
+
+.potfolio-grid {
+  display: grid;
+  grid-template-columns: repeat (3 1fr);
+  gap: 24px;
+}
+
+.portfolio-card {
+  background-color: #141416;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-4px);
+  border-color: #d97706;
+}
+
+.portfolio-card.hidden {
+  display: none;
+}
+
+.portfolio-thumb {
+  height: 210px;
+  background: linear-gradient(135deg, #27272a 0%, #141416 100%);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  border-bottom: 1px solid #27272a;
+}
+
+.portfolio-badge {
+  background-color: rgba(20, 20, 22, 0.85);
+  color: #d97706;
+  border: 1px solid rgba(217, 119, 6, 0.4);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+.portfolio-info {
+  padding: 24px;
+}
+
+.portfolio-info h3 {
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.portfolio-info p {
+  color: #a1a1aa;
+  font-size: 0.92rem;
+}
+
 
 
 /* Адаптация под телефоны и планшеты */
@@ -332,6 +429,20 @@ body {
 
     .service-card {
         padding: 24px 20px;
+    }
+
+    .portfolio {
+    padding: 64px 0;
+    }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    }
+
+  .filter-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
     }
   }
     

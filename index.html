@@ -29,8 +29,6 @@
           <span class="lang-divider">|</span>
           <button class="lang-btn" data-lang="en">EN</button>
         </div>
-
-        <a href="#contacts" class="btn-header" data-i18n="btn_quote">Skaičiuoti kainą</a>
       </div>
     </div>
   </header>
@@ -43,7 +41,7 @@
       <p data-i18n="hero_subtitle">Gaminame lofto stiliaus stalus, lentynas, metalinius turėklus, laiptus, stogines ir tvoras pagal jūsų matmenis.</p>
       
       <div class="hero-buttons">
-        <a href="#contacts" class="btn-primary" data-i18n="btn_calc">Apskaičiuoti kainą</a>
+        <a href="#contacts" class="btn-primary" data-i18n="btn_calc">Užklausti dėl gamybos</a>
         <a href="#portfolio" class="btn-secondary" data-i18n="btn_works">Žiūrėti darbus</a>
       </div>
     </div>
@@ -90,26 +88,27 @@
       <div class="section-header">
         <span class="section-tag" data-i18n="port_tag">Mūsų darbai</span>
         <h2 class="section-title" data-i18n="port_title">Įgyvendinti projektai</h2>
-        <p class="section-subtitle" data-i18n="port_subtitle">Pasirinkite kategorija, kad peržiūrėtumėte baldų, laiptų ir lauko konstrukcijų pavyzdžius.</p>
+        <p class="section-subtitle" data-i18n="port_subtitle">Pasirinkite pavyzdį arba kategoriją — kiekvieną gaminį pritaikome pagal jūsų matmenis.</p>
       </div>
 
       <!-- Кнопки фильтрации -->
-       <div class="potfolio-filters">
-        <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Visi darbai</button>
-        <button class="filter-btn" data-filter="furniture" data-i18n="filter_furniture">Baldai</button>
-        <button class="filter-btn" data-filter="stairs" data-i18n="filter_stairs">Laiptai ir turėklai</button>
-        <button class="filter-btn" data-filter="outdoor" data-i18n="filter_outdoor">Stiginės ir tvoros</button>
-       </div>
+      <div class="portfolio-filters">
+        <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter_all">Visi darbai</button>
+        <button type="button" class="filter-btn" data-filter="furniture" data-i18n="filter_furniture">Baldai</button>
+        <button type="button" class="filter-btn" data-filter="stairs" data-i18n="filter_stairs">Laiptai ir turėklai</button>
+        <button type="button" class="filter-btn" data-filter="outdoor" data-i18n="filter_outdoor">Stoginės ir tvoros</button>
+      </div>
 
-       <!-- Сетка проектов-->
-        <div class="portfolio-grid">
+      <!-- Сетка проектов -->
+      <div class="portfolio-grid">
         <article class="portfolio-card" data-category="furniture">
           <div class="portfolio-thumb">
             <span class="portfolio-badge" data-i18n="badge_furniture">Baldai</span>
           </div>
           <div class="portfolio-info">
-            <h3 data-i18n="proj_1_title">Ąžuolinis valgomojo stalas „Loft“</h3>
-            <p data-i18n="proj_1_desc">Natūralaus ąžuolo stalviršis su matiniu laku ir milteliniu būdu dažytu plieno rėmu. 220 × 95 cm.</p>
+            <h3 data-i18n="proj_1_title">Stalai ir kėdės</h3>
+            <p data-i18n="proj_1_desc">Natūralaus medžio stalviršiai ir milteliniu būdu dažyti plieno rėmai. Madieną, atspalvį ir matmenis pritaikome individualiai.</p>
+            <button type="button" class="btn-select-project" data-project="proj_1_title" data-i18n="proj_1_btn">Pasirinkti projektą</button>
           </div>
         </article>
 
@@ -118,8 +117,9 @@
             <span class="portfolio-badge" data-i18n="badge_stairs">Laiptai ir turėklai</span>
           </div>
           <div class="portfolio-info">
-            <h3 data-i18n="proj_2_title">Metalinis laiptų karkasas su uosio pakopomis</h3>
-            <p data-i18n="proj_2_desc">Tvirta centrinė sija, juodo metalo turėklai ir trijų sluoksnių laku dengtos medžio pakopos.</p>
+            <h3 data-i18n="proj_2_title">Metalinis laiptų karkasas su medžio pakopomis</h3>
+            <p data-i18n="proj_2_desc">Tvirta centrinė sija, metalo turėklai ir trijų, sluoksnių laku dengtos medžio pakopos iš jūsų pasirinktos medienos.</p>
+            <button type="button" class="btn-select-project" data-project="proj_2_title" data-i18n="proj_2_btn">Pasirinkti projektą</button>
           </div>
         </article>
 
@@ -129,7 +129,8 @@
           </div>
           <div class="portfolio-info">
             <h3 data-i18n="proj_3_title">Stoginė automobiliui prie namo</h3>
-            <p data-i18n="proj_3_desc">Cinkuotas ir dažytas plieno karkasas, atsparus korozijai ir sniego apkrovoms. 6,0 × 3,5 m.</p>
+            <p data-i18n="proj_3_desc">Atsparus plieno karkasas ir patikima danga. Pavyzdys: 6,0 × 3,5 m (pritaikome prie jūsų kiemo ir sklypo).</p>
+            <button type="button" class="btn-select-project" data-project="proj_3_title" data-i18n="proj_3_btn">Pasirinkti projektą</button>
           </div>
         </article>
 
@@ -139,7 +140,8 @@
           </div>
           <div class="portfolio-info">
             <h3 data-i18n="proj_4_title">Knygų ir dekoro stelažas</h3>
-            <p data-i18n="proj_4_desc">Plieno profilio konstrukcija su šilto atspalvio medžio lentynomis svetainei arba biurui.</p>
+            <p data-i18n="proj_4_desc">Plieno profilio rėmas su medžio lentynomis. Aukštis, plotis ir lentynų išdėstymas derinami individualiai.</p>
+            <button type="button" class="btn-select-project" data-project="proj_4_title" data-i18n="proj_4_btn">Pasirinkti projektą</button>
           </div>
         </article>
 
@@ -149,7 +151,8 @@
           </div>
           <div class="portfolio-info">
             <h3 data-i18n="proj_5_title">Minimalistiniai terasos ir balkono turėklai</h3>
-            <p data-i18n="proj_5_desc">Vertikalūs metalo strypai su antikorozine danga ir tiksliu suvirinimo siūlių apdirbimu.</p>
+            <p data-i18n="proj_5_desc">Švarūs suvirinimo siūlių apdirbimai ir apsauginė danga. Gaminame tiksliai pagal jūsų terasos ar laiptų matmenis.</p>
+            <button type="button" class="btn-select-project" data-project="proj_5_title" data-i18n="proj_5_btn">Pasirinkti projektą</button>
           </div>
         </article>
 
@@ -159,14 +162,50 @@
           </div>
           <div class="portfolio-info">
             <h3 data-i18n="proj_6_title">Segmentinė metalo tvora ir kiemo vartai</h3>
-            <p data-i18n="proj_6_desc">Individualiai pagaminti vartai, varteliai ir tvoros sekcijos pagal sklypo išmatavimus.</p>
+            <p data-i18n="proj_6_desc">Vartai, varteliai ir tvoros sekcijos pagal jūsų angų plotį, aukštį ir pasirinktą stilistiką.</p>
+            <button type="button" class="btn-select-project" data-project="proj_6_title" data-i18n="proj_6_btn">Pasirinkti projektą</button>
           </div>
         </article>
       </div>
     </div>
   </section>
+
+  <!-- Этапы работы -->
+   <section class="process" id="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="proc_tag">Kaip dirbame</span>
+        <h2 class="section-title" data-i18n="proc_title">Gamybos etapai</h2>
+        <p class="section-subtitle" data-i18n="proc_subtitle">Nuo pirmos idėjos ir matavimų iki galutinio sumontavimo jūsų erdvėje.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <h3 data-i18n="step_1_title">Užklausa ir konsultacija</h3>
+          <p data-i18n="step_1_desc">Pasirenkate pavyzdį arba aprašote savo idėja, preliminarius metmenis bei pageidujamas medžiagas.</p>
+        </div>
+
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <h3 data-i18n="step_2_title">Matavimai ir sąmata</h3>
+          <p data-i18n="step_2_desc">Patiksliname techninius sprendimus, atliekame matavimus vietoje ir suderiname galutinę gamybos kaina.</p>
+        </div>
+
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <h3 data-i18n="step_3_title">Gamyba dirbtuvėse</h3>
+          <p data-i18n="step_3_desc">Tikslus metalo suvirinimas, miltelinis dažymas ir kruopštus medienos paruošimas bei lakavimas.</p>
+        </div>
+
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <h3 data-i18n="step_4_title">Pristatymas ir montavimas</h3>
+          <p data-i18n="step_4_desc">Saugiai pristatome pagamintą gaminį ir profesionaliai sumontuojame jūsų namuose ar kieme.</p>
+        </div>
+      </div>
     </div>
-  </section>
+   </section>
 
   <!-- Подключаем скрипт перевода -->
   <script src="script.js"></script>

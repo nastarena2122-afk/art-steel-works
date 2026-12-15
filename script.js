@@ -51,7 +51,23 @@ const translations = {
         step_3_title: "Gamyba dirbtuvėse",
         step_3_desc: "Tikslus metalo suvirinimas, miltelinis dažymas ir kruopštus medienos paruošimas bei lakavimas.",
         step_4_title: "Pristatymas ir montavimas",
-        step_4_desc: "Saugiai pristatome pagamintą gaminį ir profesionaliai sumontuojame jūsų namuose ar kieme."
+        step_4_desc: "Saugiai pristatome pagamintą gaminį ir profesionaliai sumontuojame jūsų namuose ar kieme.",
+        cnt_tag: "Susisiekime",
+        cnt_title: "Užklausa dėl gamybos",
+        cnt_subtitle: "Parašykite norimus matmenis, idėją ar pasirinktą projektą — susisieksime ir suderinsime detales.",
+        cnt_city_label: "Vietovė",
+        cnt_city_val: "Vilnius ir visa Lietuva",
+        cnt_phone_label: "Telefonas",
+        cnt_email_label: "El. paštas",
+        form_name_label: "Jūsų vardas",
+        form_name_ph: "Pvz., Tomas",
+        form_contact_label: "Telefonas arba el. paštas",
+        form_contact_ph: "+370 ... arba el. paštas",
+        form_msg_label: "Matmenys ir pastabos",
+        form_msg_ph: "Nurodykite apytikslius matmenis, medžiagos pageidavimus ar klausimus...",
+        form_submit: "Siųsti užklausą",
+        form_selected_prefix: "Pasirinktas projektas: ",
+        form_sent_msg: "Užklausa paruošta. Susisieksime su jumis artimiausiu metu!",
     },
     en: {
         page_title: "ArtSteelWorks - Custom Wood & Metal Furniture and Structures",
@@ -106,6 +122,22 @@ const translations = {
         step_3_desc: "Precision steel welding, powder coating, and careful wood preparation with multi-coat finishing.",
         step_4_title: "Delivery & Installation",
         step_4_desc: "We safely deliver your custom piece and professionally install it in your home or yard.",
+        cnt_tag: "Get in Touch",
+        cnt_title: "Custom Order Inquiry",
+        cnt_subtitle: "Share your dimensions, idea, or selected project — we will get in touch to align the details.",
+        cnt_city_label: "Location",
+        cnt_city_val: "Vilnius & Across Lithuania",
+        cnt_phone_label: "Phone",
+        cnt_email_label: "Email",
+        form_name_label: "Your Name",
+        form_name_ph: "e.g., Thomas",
+        form_contact_label: "Phone or Email",
+        form_contact_ph: "+370 ... or email address",
+        form_msg_label: "Dimensions & Notes",
+        form_msg_ph: "Specify approximate dimensions, material preferences, or questions...",
+        form_submit: "Send Inquiry",
+        form_selected_prefix: "Selected project: ",
+        form_sent_msg: "Inquiry noted. We will contact you shortly!",
         
     }    
 };
@@ -121,6 +153,13 @@ function setLanguage(lang) {
       el.textContent = translations[lang][key];
     }
   });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+  const key = el.getAttribute('data-i18n-placeholder');
+  if (dict[key]) {
+    el.setAttribute('placeholder', dict[key]);
+  }
+});
 
   // Меняем заголовок вкладки браузера и атрибут lang
   document.title = translations[lang].page_title;
@@ -168,3 +207,43 @@ filterButtons.forEach(btn => {
     });
   });
 });
+
+const selectButtons = document.querySelectorAll('.btn-select-project');
+const messageField = document.getElementById('clientMessage');
+const contactsSection = document.getElementById('contacts');
+const inquiryForm = document.getElementById('inquiryForm');
+const formStatus = document.getElementById('formStatus');
+
+selectButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const projectKey = btn.getAttribute('data-project');
+    const lang = localStorage.getItem('lang') || 'lt';
+    const dict = translations[lang] || translations.lt;
+    const projectTitle = dict[projectKey] || '';
+
+    if (messageField && projectTitle) {
+      const prefix = dict.form_selected_prefix || 'Pasirinktas projektas: ';
+      if (!messageField.value.includes(projectTitle)) {
+        const currentText = messageField.value.trim();
+        messageField.value = `${prefix}${projectTitle}\n` + (currentText ? `\n${currentText}` : '');
+      }
+      messageField.focus();
+    }
+
+    if (contactsSection) {
+      contactsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+if (inquiryForm) {
+  inquiryForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const lang = localStorage.getItem('lang') || 'lt';
+    const dict = translations[lang] || translations.lt;
+    if (formStatus) {
+      formStatus.textContent = dict.form_sent_msg || 'Užklausa paruošta.';
+    }
+    inquiryForm.reset();
+  });
+}

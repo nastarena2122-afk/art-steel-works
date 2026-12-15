@@ -207,6 +207,54 @@
     </div>
    </section>
 
+   <!-- Контакты и форма заявки -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="cnt_tag">Susisiekime</span>
+        <h2 class="section-title" data-i18n="cnt_title">Užklausa dėl gamybos</h2>
+        <p class="section-subtitle" data-i18n="cnt_subtitle">Parašykite norimus matmenis, idėją ar pasirinktą projektą — susisieksime ir suderinsime detales.</p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-label" data-i18n="cnt_city_label">Vietovė</span>
+            <p data-i18n="cnt_city_val">Vilnius ir visa Lietuva</p>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label" data-i18n="cnt_phone_label">Telefonas</span>
+            <p><a href="tel:+37060315400">+37060315400</a></p>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label" data-i18n="cnt_email_label">El. paštas</span>
+            <p><a href="mailto:arturarturav97@gmail.com">arturarturav97@gmail.com</a></p>
+          </div>
+        </div>
+
+        <form class="contact-form" id="inquiryForm">
+          <div class="form-group">
+            <label for="clientName" data-i18n="form_name_label">Jūsų vardas</label>
+            <input type="text" id="clientName" name="name" required data-i18n-placeholder="form_name_ph" placeholder="Pvz., Tomas">
+          </div>
+
+          <div class="form-group">
+            <label for="clientContact" data-i18n="form_contact_label">Telefonas arba el. paštas</label>
+            <input type="text" id="clientContact" name="contact" required data-i18n-placeholder="form_contact_ph" placeholder="+370 ... arba el. paštas">
+          </div>
+
+          <div class="form-group">
+            <label for="clientMessage" data-i18n="form_msg_label">Matmenys ir pastabos</label>
+            <textarea id="clientMessage" name="message" rows="4" required data-i18n-placeholder="form_msg_ph" placeholder="Nurodykite apytikslius matmenis, medžiagos pageidavimus ar klausimus..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary form-submit" data-i18n="form_submit">Siųsti užklausą</button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- Подключаем скрипт перевода -->
   <script src="script.js"></script>
 </body>

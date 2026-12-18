@@ -68,6 +68,7 @@ const translations = {
         form_submit: "Siųsti užklausą",
         form_selected_prefix: "Pasirinktas projektas: ",
         form_sent_msg: "Užklausa paruošta. Susisieksime su jumis artimiausiu metu!",
+        footer_rights: "Visos teisės saugomos.", footer_top: "Į viršų ↑"
     },
     en: {
         page_title: "ArtSteelWorks - Custom Wood & Metal Furniture and Structures",
@@ -138,6 +139,7 @@ const translations = {
         form_submit: "Send Inquiry",
         form_selected_prefix: "Selected project: ",
         form_sent_msg: "Inquiry noted. We will contact you shortly!",
+        footer_rights: "All rights reserved.", footer_top: "Back to top ↑"
         
     }    
 };
@@ -156,8 +158,8 @@ function setLanguage(lang) {
 
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
   const key = el.getAttribute('data-i18n-placeholder');
-  if (dict[key]) {
-    el.setAttribute('placeholder', dict[key]);
+  if (translations[lang][key]) {
+    el.setAttribute('placeholder', translations[lang][key]);
   }
 });
 
@@ -237,13 +239,31 @@ selectButtons.forEach(btn => {
 });
 
 if (inquiryForm) {
-  inquiryForm.addEventListener('submit', event => {
+  inquiryForm.addEventListener('submit', async event => {
     event.preventDefault();
-    const lang = localStorage.getItem('lang') || 'lt';
+    const lang = localStorage.getItem('selectedLang') || 'lt';
     const dict = translations[lang] || translations.lt;
-    if (formStatus) {
-      formStatus.textContent = dict.form_sent_msg || 'Užklausa paruošta.';
+    const formData = new FormData(inquiryForm);
+
+    try {
+      const response = await fetch(inquiryForm.action, {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' }
+      });
+
+      if (response.ok) {
+        if (formStatus) {
+          formStatus.textContent = dict.form_sent_msg || 'Užklausa išsiųsta.';
+        }
+        inquiryForm.reset();
+      } else if (formStatus) {
+        formStatus.textContent = 'Nepavyko išsiųsti. Bandykite dar kartą.';
+      }
+    } catch {
+      if (formStatus) {
+        formStatus.textContent = 'Ryšio klaida. Bandykite dar kartą.';
+      }
     }
-    inquiryForm.reset();
   });
 }

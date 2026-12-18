@@ -538,6 +538,48 @@ body {
   min-height: 20px;
 }
 
+/* Подвал */
+.footer {
+  background-color: #141416;
+  border-top: 1px solid #27272a;
+  padding: 32px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-brand {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.footer-brand span {
+  color: #d97706;
+}
+
+.footer-copy {
+  color: #a1a1aa;
+  font-size: 0.88rem;
+}
+
+.footer-top {
+  color: #d97706;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.footer-top:hover {
+  text-decoration: underline;
+}
+
+
 
 /* Адаптация под телефоны и планшеты */
 @media (max-width: 768px) {
